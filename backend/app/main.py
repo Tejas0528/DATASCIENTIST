@@ -98,3 +98,15 @@ app.include_router(recommendations.router, prefix=api_prefix)
 app.include_router(forecasting.router, prefix=api_prefix)
 app.include_router(chatbot.router, prefix=api_prefix)
 app.include_router(reports.router, prefix=api_prefix)
+
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://datascientist-flame.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
